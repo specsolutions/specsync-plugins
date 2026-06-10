@@ -454,6 +454,27 @@ public class TypeScriptFunctionCallBlockParserTests : TypeScriptTestSourceTestBa
     }
 
     [TestMethod]
+    public void Should_parse_async_arrow_function_callbacks()
+    {
+        var sut = CreateSut();
+        var code = """
+                   test("my async test", async ({ page }) => {
+                     await page.goto("https://example.com");
+                   });
+                   """;
+        var result = sut.Parse(code).Result;
+
+        result.Should().ContainSingle();
+        result[0].CallArguments.Should().HaveCount(2);
+        result[0].CallArguments[0].StringLiteral.Should().Be("my async test");
+        result[0].CallArguments[1].IsLambda.Should().BeTrue();
+        result[0].CallArguments[1].LambdaArgNames.Should().HaveCount(1);
+        result[0].CallArguments[1].NestedCallBlocks.Should().NotBeNull();
+        result[0].CallArguments[1].Span.Text.Should().StartWith("async ({ page }) => {");
+        result[0].CallArguments[1].Span.Text.Should().Contain("""await page.goto("https://example.com");""");
+    }
+
+    [TestMethod]
     public void Should_handle_edge_case()
     {
         var sut = CreateSut();

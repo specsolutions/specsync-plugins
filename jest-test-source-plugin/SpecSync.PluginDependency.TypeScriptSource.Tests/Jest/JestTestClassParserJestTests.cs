@@ -416,6 +416,28 @@ public class JestTestClassParserJestTests : TypeScriptTestSourceTestBase
     }
 
     [TestMethod]
+    public void Should_find_top_level_test_with_async_arrow_callback()
+    {
+        var code = """
+                   import { test } from "@playwright/test";
+
+                   test("my async test [@tc:123]", async ({ page }) => {
+                     await page.goto("https://example.com");
+                   });
+                   """;
+        var sut = CreateSut(code);
+        var result = sut.Parse(new SourceDocumentParserArgs(_stubSyncProject, _stubSyncProject.SourceReferences.First(), _commandContextMock.Object));
+
+        result.LocalTestCases.Should().ContainSingle();
+        var sampleTestCase = result.LocalTestCases[0].Should().BeAssignableTo<JestTestLocalTestCase>().Subject;
+        sampleTestCase.InvokedFunction.Should().Be("test");
+        sampleTestCase.Name.Should().Be("my async test");
+        sampleTestCase.MethodName.Should().Be("my async test [@tc:123]");
+        sampleTestCase.IdLink.Should().NotBeNull();
+        sampleTestCase.IdLink!.Id.ToString().Should().Be("123");
+    }
+
+    [TestMethod]
     public void Should_find_test_in_nested_describes()
     {
         var code = """

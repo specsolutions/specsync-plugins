@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NoWarn>CS3021</NoWarn>
 
-    <VersionPrefix>5.2.0</VersionPrefix>
+    <VersionPrefix>5.2.1</VersionPrefix>
     <VersionSuffix>local</VersionSuffix>
 
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>

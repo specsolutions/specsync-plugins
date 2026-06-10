@@ -127,6 +127,9 @@ public class TypeScriptFunctionCallBlockParser
             return array;
         }
 
+        bool IsArrowLambdaParameterStartToken(int lambdaParamStartIndex)
+            => tokens[lambdaParamStartIndex].Kind == TsxTokenKind.OpenParen;
+
         List<TypeScriptFunctionCallArgument> GetArguments(int argumentStartIndex, out int lastCallEndIndex)
         {
             lastCallEndIndex = argumentStartIndex + 1; // when no arg, the open-close param is skipped.
@@ -143,32 +146,42 @@ public class TypeScriptFunctionCallBlockParser
                 {
                     argument.Array = GetArray(callArg.ParamStartIndex, callArg.ParamEndIndex);
                 }
-                else if (callArg.StartToken.Kind == TsxTokenKind.OpenParen)
+                else
                 {
-                    var arrowIndex = ScanUntil(callArg.ParamStartIndex, [TsxTokenKind.Arrow], callArg.ParamEndIndex);
+                    var lambdaParamStartIndex = callArg.ParamStartIndex;
+                    if (IsKeyword(callArg.StartToken, "async"))
+                    {
+                        lambdaParamStartIndex++;
+                    }
+
+                    var arrowIndex = lambdaParamStartIndex <= callArg.ParamEndIndex
+                        ? ScanUntil(lambdaParamStartIndex, [TsxTokenKind.Arrow], callArg.ParamEndIndex)
+                        : -1;
+
                     if (arrowIndex >= 0 &&
-                        NextTokenIs(arrowIndex, TsxTokenKind.OpenBrace))
+                        NextTokenIs(arrowIndex, TsxTokenKind.OpenBrace) &&
+                        IsArrowLambdaParameterStartToken(lambdaParamStartIndex))
                     {
                         argument.IsLambda = true;
                         argument.LambdaArgNames =
-                            GetCommaSeparatedList(callArg.ParamStartIndex, TsxTokenKind.CloseParen, arrowIndex - 1)
+                            GetCommaSeparatedList(lambdaParamStartIndex, TsxTokenKind.CloseParen, arrowIndex - 1)
                                 .Select(lambdaParam => GetLiteralText(lambdaParam.StartToken))
                                 .ToList();
                         argument.NestedCallBlocks = GetLambdaCallBlocks(arrowIndex + 1, callArg.ParamEndIndex).ToList();
                     }
-                }
-                else if (IsKeyword(callArg.StartToken, "function") &&
-                         NextTokenIs(callArg.ParamStartIndex, TsxTokenKind.OpenParen))
-                {
-                    var openBraceIndex = ScanUntil(callArg.ParamStartIndex, [TsxTokenKind.OpenBrace], callArg.ParamEndIndex);
-                    if (openBraceIndex >= 0)
+                    else if (IsKeyword(callArg.StartToken, "function") &&
+                             NextTokenIs(callArg.ParamStartIndex, TsxTokenKind.OpenParen))
                     {
-                        argument.IsLambda = true;
-                        argument.LambdaArgNames =
-                            GetCommaSeparatedList(callArg.ParamStartIndex + 1, TsxTokenKind.CloseParen, openBraceIndex - 1)
-                                .Select(lambdaParam => GetLiteralText(lambdaParam.StartToken))
-                                .ToList();
-                        argument.NestedCallBlocks = GetLambdaCallBlocks(openBraceIndex, callArg.ParamEndIndex).ToList();
+                        var openBraceIndex = ScanUntil(callArg.ParamStartIndex, [TsxTokenKind.OpenBrace], callArg.ParamEndIndex);
+                        if (openBraceIndex >= 0)
+                        {
+                            argument.IsLambda = true;
+                            argument.LambdaArgNames =
+                                GetCommaSeparatedList(callArg.ParamStartIndex + 1, TsxTokenKind.CloseParen, openBraceIndex - 1)
+                                    .Select(lambdaParam => GetLiteralText(lambdaParam.StartToken))
+                                    .ToList();
+                            argument.NestedCallBlocks = GetLambdaCallBlocks(openBraceIndex, callArg.ParamEndIndex).ToList();
+                        }
                     }
                 }
 
