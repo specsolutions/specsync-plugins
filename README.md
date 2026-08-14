@@ -38,3 +38,5 @@ be useful when manual test executions have to be recorded.
 * [SpecSync.Plugin.GenericTestResultMatcher](generic-test-result-matcher-plugin): A SpecSync plugin that can be used to override test result matching rules.
 * [SpecSync.Plugin.PostmanTestSource](postman-test-source-plugin): This plugin can be used to synchronize a tests from a Postman collection and publish results executed with Newman.
 * [SpecSync.Plugin.TestNGTestSource](testng-test-source-plugin): Allows synchronizing "Java TestNG Tests" and publish test result files.
+* [SpecSync.Plugin.OnlyPublishTestResults](only-publish-test-results-plugin): This plugin can be used in cases when you would like to publish test results with SpecSync for Test Cases that were not synchronized by SpecSync, but created manually or with other tools.
+* [SpecSync.Plugin.JestTestSource](jest-test-source-plugin): Allows synchronizing React/Jest tests from JavaScript, TypeScript, JSX & TSX files and publish results from Jest JSON result files.
