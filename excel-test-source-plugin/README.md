@@ -2,7 +2,7 @@
 
 This plugin can be used to synchronize a local test cases from Excel file using the format that Azure DevOps uses when you export Test Cases to CSV. 
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.ExcelTestSource](https://www.nuget.org/packages/SpecSync.Plugin.ExcelTestSource)
 * Plugin source: [SpecSync.Plugin.ExcelTestSource](SpecSync.Plugin.ExcelTestSource)

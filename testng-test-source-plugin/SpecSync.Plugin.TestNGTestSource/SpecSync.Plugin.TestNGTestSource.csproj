@@ -13,15 +13,7 @@
 
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Description>A SpecSync plugin that synchronizes Java TestNG test methods as Test Cases.</Description>
-    <RepositoryUrl>https://github.com/specsolutions/specsync-sample-plugins</RepositoryUrl>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageIcon>SpecSync-Icon.png</PackageIcon>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://speclink.me/specsync</PackageProjectUrl>
-    <Copyright>Copyright © 2016-$([System.DateTime]::UtcNow.ToString("yyyy")) Spec Solutions</Copyright>
     <PackageTags>specsync plugin testng java</PackageTags>
-    <PackageReleaseNotes>Please check https://github.com/specsolutions/specsync-sample-plugins/releases for release note details.</PackageReleaseNotes>
-    <Authors>Spec Solutions</Authors>
   </PropertyGroup>
 
   <ItemGroup>
@@ -41,25 +33,6 @@
       <Package>SpecSync.PluginDependency.JavaSource.JavaCode.JavaGrammar</Package>
     </Antlr4>
   </ItemGroup>
-
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)\..\..\Resources\SpecSync-Icon.png">
-      <Pack>True</Pack>
-      <PackagePath>.</PackagePath>
-      <Visible>false</Visible>
-    </None>
-    <None Include="$(MSBuildThisFileDirectory)\..\README.md">
-      <Pack>True</Pack>
-      <PackagePath>.</PackagePath>
-      <Visible>false</Visible>
-    </None>
-    <Content Include="$(MSBuildThisFileDirectory)\..\..\LICENSE">
-      <Pack>True</Pack>
-      <PackagePath>.</PackagePath>
-      <Visible>false</Visible>
-    </Content>
-  </ItemGroup>
-
 
   <PropertyGroup>
     <GenerateNuspecDependsOn>$(GenerateNuspecDependsOn);IncludeAdditionalFilesToPackage</GenerateNuspecDependsOn>

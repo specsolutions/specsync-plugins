@@ -2,7 +2,7 @@
 
 Allows synchronizing "C# NUnit Tests" and publish results from TRX result files.
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.NUnitTestSource](https://www.nuget.org/packages/SpecSync.Plugin.NUnitTestSource)
 * Plugin source: [SpecSync.Plugin.NUnitTestSource](SpecSync.Plugin.NUnitTestSource)

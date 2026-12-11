@@ -1,0 +1,49 @@
+<Project>
+  <!-- Settings of all projects in this repository. The sample projects (SampleProject folders) do not use them:
+       they have their own Directory.Build.props, so they look like the projects of a SpecSync user. -->
+
+  <PropertyGroup>
+    <LangVersion>14</LangVersion>
+    <Company>Spec Solutions</Company>
+    <Authors>Spec Solutions</Authors>
+    <Copyright>Copyright © 2016-$([System.DateTime]::UtcNow.ToString("yyyy")) Spec Solutions</Copyright>
+  </PropertyGroup>
+
+  <!-- NuGet vulnerability audit: check direct and transitive packages of every project, and fail the build
+       for high (NU1903) and critical (NU1904) vulnerabilities. Low/moderate (NU1901/NU1902) stay warnings. -->
+  <PropertyGroup>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <WarningsAsErrors Condition="'$(TF_BUILD)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- .NET security analyzers: run the .NET code analyzers for every target framework (the SDK runs them
+       by default only for net5.0+) and enable all rules of the Security category (CA2xxx/CA3xxx/CA5xxx).
+       The rule set is pinned to the .NET 10 release, so it does not depend on the target framework or SDK version.
+       CI builds fail on code analysis warnings; local builds show them as warnings. -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevelSecurity>10.0-all</AnalysisLevelSecurity>
+    <CodeAnalysisTreatWarningsAsErrors Condition="'$(TF_BUILD)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">true</CodeAnalysisTreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- NuGet package settings of the plugins (SpecSync.Plugin.* projects, except the test projects).
+       The plugin project sets the package specific ones: VersionPrefix, Description and PackageTags.
+       To provide a plugin as source code only, without a NuGet package, set IsPackable to false in its project. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('SpecSync.Plugin.')) And !$(MSBuildProjectName.EndsWith('.Tests'))">
+    <IsSpecSyncPlugin>true</IsSpecSyncPlugin>
+    <RepositoryUrl>https://github.com/specsolutions/specsync-plugins</RepositoryUrl>
+    <PackageProjectUrl>https://speclink.me/specsync</PackageProjectUrl>
+    <PackageReleaseNotes>Please check https://github.com/specsolutions/specsync-plugins/releases for release note details.</PackageReleaseNotes>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageIcon>SpecSync-Icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsSpecSyncPlugin)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)Resources\SpecSync-Icon.png" Pack="true" PackagePath="." Visible="false" />
+    <None Include="$(MSBuildProjectDirectory)\..\README.md" Pack="true" PackagePath="." Visible="false" />
+    <Content Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="." Visible="false" />
+  </ItemGroup>
+</Project>

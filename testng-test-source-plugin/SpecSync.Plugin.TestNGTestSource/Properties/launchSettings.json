@@ -7,7 +7,7 @@
       "commandName": "Executable",
       "executablePath": "C:\\Program Files\\dotnet\\dotnet.exe",
       "commandLineArgs": "specsync push --dryRun --debug",
-      "workingDirectory": "W:\\SpecSync\\Samples\\specsync-sample-plugins\\testng-test-source-plugin\\SampleProject",
+      "workingDirectory": "$(ProjectDir)..\\SampleProject",
       "nativeDebugging": false
     }
   }

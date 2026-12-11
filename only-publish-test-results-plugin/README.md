@@ -3,7 +3,7 @@
 This plugin can be used in cases when you would like to publish test results with SpecSync for Test Cases that were not synchronized by SpecSync, but created manually or with other tools.
 
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.OnlyPublishTestResults](https://www.nuget.org/packages/SpecSync.Plugin.OnlyPublishTestResults)
 * Plugin source: [SpecSync.Plugin.OnlyPublishTestResults](SpecSync.Plugin.OnlyPublishTestResults)

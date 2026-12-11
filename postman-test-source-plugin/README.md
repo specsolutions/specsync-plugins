@@ -2,7 +2,7 @@
 
 This plugin can be used to synchronize test from a Postman collection and publish results executed with Newman. 
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.PostmanTestSource](https://www.nuget.org/packages/SpecSync.Plugin.PostmanTestSource)
 * Plugin source: [SpecSync.Plugin.PostmanTestSource](SpecSync.Plugin.PostmanTestSource)

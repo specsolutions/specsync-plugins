@@ -1,0 +1,4 @@
+<Project>
+  <!-- Stops the settings of the repository (Directory.Build.props in the repository root) from applying
+       to this sample, so it builds like the project of a SpecSync user. -->
+</Project>

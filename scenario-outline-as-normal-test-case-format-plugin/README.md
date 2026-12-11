@@ -2,7 +2,7 @@
 
 A SpecSync plugin that synchronizes scenario outlines as normal (non-data-driven) Test Cases.
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.ScenarioOutlineAsNormalTestCase](https://www.nuget.org/packages/SpecSync.Plugin.ScenarioOutlineAsNormalTestCase)
 * Plugin source: [SpecSync.Plugin.ScenarioOutlineAsNormalTestCase](SpecSync.Plugin.ScenarioOutlineAsNormalTestCase)

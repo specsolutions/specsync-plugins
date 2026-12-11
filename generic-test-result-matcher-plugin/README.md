@@ -2,7 +2,7 @@
 
 A SpecSync plugin that can be used to override test result matching rules.
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.GenericTestResultMatcher](https://www.nuget.org/packages/SpecSync.Plugin.GenericTestResultMatcher)
 * Plugin source: [SpecSync.Plugin.GenericTestResultMatcher](SpecSync.Plugin.GenericTestResultMatcher)

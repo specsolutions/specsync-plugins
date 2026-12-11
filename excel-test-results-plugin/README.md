@@ -3,7 +3,7 @@
 This plugin can be used to provide test results for Ghekin scenarios from an Excel file. This might 
 be useful when manual test executions have to be recorded.
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).*
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).*
 
 * Plugin package: [SpecSync.Plugin.ExcelTestResults](https://www.nuget.org/packages/SpecSync.Plugin.ExcelTestResults)
 * Plugin source: [SpecSync.Plugin.ExcelTestResults](SpecSync.Plugin.ExcelTestResults)

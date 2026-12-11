@@ -2,7 +2,7 @@
 
 Allows synchronizing TypeScript Jest tests and publishing Jest JSON test result files.
 
-*You can find more information about the SpecSync sample plugins in the [repository page](https://github.com/specsolutions/specsync-sample-plugins#readme).* 
+*You can find more information about the SpecSync plugins in the [repository page](https://github.com/specsolutions/specsync-plugins#readme).* 
 
 * Plugin package: [`SpecSync.Plugin.JestTestSource`](https://www.nuget.org/packages/SpecSync.Plugin.JestTestSource)
 * Plugin source: [`SpecSync.Plugin.JestTestSource`](SpecSync.Plugin.JestTestSource)
