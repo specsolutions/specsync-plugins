@@ -27,6 +27,7 @@
   <ItemGroup>
     <PackageReference Include="SpecSync.PluginDependency" Version="5.0.0" />
     <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <PackageReference Include="Antlr4BuildTasks" Version="12.11.0">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
