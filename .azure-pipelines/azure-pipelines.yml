@@ -1,0 +1,50 @@
+# The pipeline of this repository. The build and release steps are in a template of the SpecSync repository,
+# so this file only passes the settings.
+#
+# - Pull request: the build validation policy of main runs this pipeline: secret scan, build and test of all plugins.
+# - Completed pull request (CI build of main): the same, then main is pushed to the GitHub copy of this repository.
+# - Release: "Run pipeline" on main and choose the plugin. It is built, tested, signed and checked; after the approval
+#   it is published to nuget.org and tagged (SpecSync.Plugin.<Name>-v<Version>). The release notes are written on the
+#   GitHub release of that tag.
+#
+# A new plugin that is published as a NuGet package has to be added to the list below.
+
+trigger:
+  batch: true   # one CI build of main at a time, so that the pushes to GitHub stay in order
+  branches:
+    include: [ main ]
+pr: none   # Azure Repos: pull request builds come from the build validation policy of main, not from this setting
+
+parameters:
+- name: plugin
+  displayName: Plugin to release (None = build and test all plugins, no release)
+  type: string
+  default: None
+  values:
+  - None
+  - SpecSync.Plugin.ExcelTestResults
+  - SpecSync.Plugin.ExcelTestSource
+  - SpecSync.Plugin.GenericTestResultMatcher
+  - SpecSync.Plugin.JestTestSource
+  - SpecSync.Plugin.MsTestTestSource
+  - SpecSync.Plugin.NUnitTestSource
+  - SpecSync.Plugin.OnlyPublishTestResults
+  - SpecSync.Plugin.PostmanTestSource
+  - SpecSync.Plugin.ScenarioOutlineAsNormalTestCase
+  - SpecSync.Plugin.ScenarioOutlinePerExamplesTestCase
+  - SpecSync.Plugin.TestNGTestSource
+
+resources:
+  repositories:
+  - repository: SpecSync
+    type: git
+    name: SpecSync/SpecSync
+    # The template and the release tooling come from the commit of the 'plugins-pipeline' tag, not from 'dev', so that
+    # the plugin pipeline does not depend on the state of 'dev'.
+    ref: refs/tags/plugins-pipeline
+
+extends:
+  template: Releasing/Plugins/azure-template-plugins.yaml@SpecSync
+  parameters:
+    plugin: ${{ parameters.plugin }}
+    keyVaultServiceConnection: PluginKeyVaultConnection   # signing connection of this pipeline only

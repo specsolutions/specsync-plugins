@@ -1,0 +1,11 @@
+# Accepted secret scan findings (betterleaks fingerprints: commit:file:rule:line)
+#
+# Every entry is a finding in Git history that must not fail the pipeline, grouped by the reason it is
+# accepted. Add an entry only after the secret was revoked or rotated, or after it was confirmed not to be
+# a secret, and put it under a comment that says which.
+
+# NOT A SECRET: public sample credentials of the Postman Echo service in the sample collection of the Postman test source plugin.
+9c3d68d30054f37580c4ad5ed89850a60edef620:postman-test-source-plugin/SpecSync.Plugin.PostmanTestSource.Tests/sample_postman_collection.json:generic-api-key:1247
+9c3d68d30054f37580c4ad5ed89850a60edef620:postman-test-source-plugin/SpecSync.Plugin.PostmanTestSource.Tests/sample_postman_collection.json:generic-api-key:1553
+9c3d68d30054f37580c4ad5ed89850a60edef620:postman-test-source-plugin/SpecSync.Plugin.PostmanTestSource.Tests/sample_postman_collection.json:generic-password:4009
+9c3d68d30054f37580c4ad5ed89850a60edef620:postman-test-source-plugin/SpecSync.Plugin.PostmanTestSource.Tests/sample_postman_collection.json:generic-password:884

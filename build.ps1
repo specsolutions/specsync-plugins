@@ -24,6 +24,9 @@ The folder of the created NuGet packages. Default: artifacts in the repository r
 .PARAMETER SkipTests
 Do not run the tests.
 
+.PARAMETER SkipPack
+Do not create the NuGet packages (the release pipeline packs the plugin itself, with its SBOM).
+
 .EXAMPLE
 ./build.ps1 -Plugin mstest-test-source-plugin -VersionSuffix ''
 #>
@@ -33,7 +36,8 @@ param (
   [string]$Configuration = 'Release',
   [AllowEmptyString()][string]$VersionSuffix,
   [string]$OutputDir = (Join-Path $PSScriptRoot 'artifacts'),
-  [switch]$SkipTests
+  [switch]$SkipTests,
+  [switch]$SkipPack
 )
 
 $ErrorActionPreference = 'Stop'
@@ -84,6 +88,7 @@ foreach ($p in $selected) {
     }
   }
 
+  if ($SkipPack) { continue }
   $isPackable = & dotnet msbuild $p.Project.FullName '-getProperty:IsPackable' "-p:Configuration=$Configuration"
   if ($isPackable -eq 'false') {
     Write-Host "$($p.PackageId) is provided as source code only (IsPackable is false): no package created."
