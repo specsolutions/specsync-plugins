@@ -7,11 +7,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
-    <VersionPrefix>5.1.0</VersionPrefix>
+    <VersionPrefix>5.1.1</VersionPrefix>
     <VersionSuffix>local</VersionSuffix>
 
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Description>A SpecSync plugin that synchronizes C# MsTes test methods as Test Cases.</Description>
+    <Description>A SpecSync plugin that synchronizes C# MSTest test methods as Test Cases.</Description>
     <PackageTags>specsync plugin mstest c#</PackageTags>
   </PropertyGroup>
 
